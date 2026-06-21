@@ -1,0 +1,66 @@
+.infoSection{
+  padding:110px 0 40px;
+
+  background:#ffffff;
+}
+
+.infoCard{
+  background:#f8fafc;
+
+  border-radius:28px;
+
+  padding:45px 35px;
+
+  text-align:center;
+
+  height:100%;
+
+  transition:0.35s ease;
+}
+
+.infoCard:hover{
+  transform:translateY(-8px);
+
+  box-shadow:0 20px 50px rgba(0,0,0,0.08);
+}
+
+.iconBox{
+  width:90px;
+  height:90px;
+
+  border-radius:24px;
+
+  background:#ffefef;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  margin:auto;
+
+  margin-bottom:28px;
+}
+
+.iconBox i{
+  font-size:40px;
+
+  color:#ff4d4d;
+}
+
+.cardTitle{
+  font-size:28px;
+
+  color:var(--dark);
+
+  font-weight:700;
+
+  margin-bottom:16px;
+}
+
+.cardText{
+  color:var(--text);
+
+  line-height:30px;
+
+  margin:0;
+}

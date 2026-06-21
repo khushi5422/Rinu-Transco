@@ -1,0 +1,78 @@
+.faqSection{
+  padding:120px 0;
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #f8fafc 100%
+    );
+}
+
+.leftContent{
+  position:sticky;
+  top:120px;
+}
+
+.topTag{
+  display:inline-block;
+  background:#ffe7e7;
+  color:#d62828;
+  padding:10px 20px;
+  border-radius:30px;
+  font-size:14px;
+  font-weight:600;
+  margin-bottom:24px;
+}
+
+.sectionTitle{
+  font-size:44px;
+  line-height:1.25;
+  color:var(--dark);
+  font-weight:700;
+  margin-bottom:24px;
+}
+
+.sectionText{
+  color:var(--text);
+  line-height:30px;
+  font-size:16px;
+}
+
+.customAccordion{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.accordionItem{
+  border-radius:24px;
+  overflow:hidden;
+  background:#ffffff;
+  border:1px solid #e2e8f0;
+  transition:0.3s ease;
+}
+
+.accordionItem:hover{
+  transform:translateY(-4px);
+  box-shadow:0 15px 40px rgba(0,0,0,0.06);
+}
+
+.accordionButton{
+  background:#ffffff !important;
+  box-shadow:none !important;
+  padding:30px !important;
+  font-size:19px !important;
+  font-weight:600 !important;
+  color:var(--dark) !important;
+}
+
+.accordionButton:not(.collapsed){
+  color:#d62828 !important;
+}
+
+.accordionBody{
+  padding:0 30px 30px;
+  color:var(--text);
+  line-height:30px;
+  font-size:16px;
+}

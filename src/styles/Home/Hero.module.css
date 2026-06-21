@@ -1,0 +1,176 @@
+.heroSection{
+  background:
+    linear-gradient(
+      90deg,
+      #f8fafc 0%,
+      #f1f5f9 45%,
+      #ffffff 100%
+    );
+
+  overflow:hidden;
+  position:relative;
+}
+
+.heroImageWrapper{
+  position:relative;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+}
+
+.heroImageWrapper::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to left,
+    transparent 55%,
+    rgba(248,250,252,0.96) 100%
+  );
+  z-index:2;
+}
+
+.heroImage{
+  width:100%;
+  max-width:950px;
+  height:auto;
+  object-fit:contain;
+  mix-blend-mode:multiply;
+  animation:floatImage 5s ease-in-out infinite;
+}
+
+.topTag{
+  display:inline-block;
+  color:#d62828;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:20px;
+  text-transform:uppercase;
+}
+
+.heroTitle{
+  font-size:62px;
+  line-height:1.15;
+  font-weight:800;
+  color:#0f172a;
+  margin-bottom:25px;
+}
+
+.heroText{
+  color:#475569;
+  font-size:17px;
+  line-height:30px;
+  margin-bottom:35px;
+  max-width:550px;
+}
+
+.buttonGroup{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+.primaryBtn{
+  background:#d62828;
+  color:#fff;
+  padding:15px 32px;
+  border-radius:8px;
+  font-weight:600;
+  transition:0.3s ease;
+}
+
+.primaryBtn:hover{
+  background:#b91c1c;
+}
+
+.secondaryBtn{
+  border:1px solid #cbd5e1;
+  color:#0f172a;
+  padding:15px 32px;
+  border-radius:8px;
+  font-weight:600;
+  transition:0.3s ease;
+}
+
+.secondaryBtn:hover{
+  background:#0f172a;
+  color:#fff;
+}
+
+.carouselBtn{
+  width:55px;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon{
+  background-color:rgba(15,23,42,0.7);
+  border-radius:50%;
+  padding:20px;
+}
+
+.carousel-indicators [data-bs-target]{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background-color:#cbd5e1;
+}
+
+.carousel-indicators .active{
+  background-color:#d62828;
+}
+
+@keyframes floatImage{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-14px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+@media(max-width:991px){
+
+  .heroSection{
+    padding-top:100px;
+  }
+
+  .heroTitle{
+    font-size:42px;
+  }
+
+  .heroText{
+    font-size:15px;
+    line-height:28px;
+  }
+
+  .heroImageWrapper{
+    margin-top:40px;
+  }
+
+}
+
+@media(max-width:576px){
+
+  .heroTitle{
+    font-size:34px;
+  }
+
+  .buttonGroup{
+    flex-direction:column;
+  }
+
+  .primaryBtn,
+  .secondaryBtn{
+    width:100%;
+    text-align:center;
+  }
+
+}

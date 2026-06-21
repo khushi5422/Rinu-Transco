@@ -1,0 +1,135 @@
+'use client'
+
+import Link from 'next/link'
+import Image from 'next/image'
+import styles from '@/styles/navbar.module.css'
+
+export default function Navbar() {
+  return (
+    <nav
+      className={`navbar navbar-expand-lg fixed-top ${styles.customNavbar}`}
+    >
+      <div className="container">
+
+        {/* LOGO */}
+        <Link href="/" className="navbar-brand">
+          <Image
+            src="/logo.png"
+            alt="Rinu Transco"
+            width={180}
+            height={60}
+            className={styles.logo}
+            priority
+          />
+        </Link>
+
+        {/* MOBILE TOGGLE */}
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+          aria-controls="navbarContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
+
+        {/* NAVBAR LINKS */}
+        <div className="collapse navbar-collapse" id="navbarContent">
+
+          <ul className="navbar-nav ms-auto align-items-lg-center">
+
+            <li className="nav-item">
+              <Link href="/" className={`nav-link ${styles.navLink}`}>
+                Home
+              </Link>
+            </li>
+
+            <li className="nav-item">
+              <Link href="/about" className={`nav-link ${styles.navLink}`}>
+                About
+              </Link>
+            </li>
+
+            <li className={`nav-item dropdown ${styles.navItem}`}>
+
+              <a
+                className={`nav-link dropdown-toggle ${styles.navLink}`}
+                href="/products"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                Products
+              </a>
+
+              <ul className={`dropdown-menu ${styles.dropdownMenu}`}>
+
+                <li>
+                  <a
+                    className={`dropdown-item ${styles.dropdownItem}`}
+                    href="/products#clear-view"
+                  >
+                    Clear View Type
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    className={`dropdown-item ${styles.dropdownItem}`}
+                    href="/products#metal-type"
+                  >
+                    Metal Type
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    className={`dropdown-item ${styles.dropdownItem}`}
+                    href="/products#special-type"
+                  >
+                    Special Type
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    className={`dropdown-item ${styles.dropdownItem}`}
+                    href="/products#radiator-valve"
+                  >
+                    Radiator Valve
+                  </a>
+                </li>
+
+              </ul>
+
+            </li>
+
+            <li className="nav-item">
+              <Link href="/gallery" className={`nav-link ${styles.navLink}`}>
+                Gallery
+              </Link>
+            </li>
+
+            <li className="nav-item">
+              <Link href="/contact" className={`nav-link ${styles.navLink}`}>
+                Contact
+              </Link>
+            </li>
+
+            {/* CTA BUTTON */}
+            <li className="nav-item ms-lg-3 mt-3 mt-lg-0">
+              <a href="/contact" className={styles.quoteBtn}>
+                Get Quote
+              </a>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+    </nav>
+  )
+}

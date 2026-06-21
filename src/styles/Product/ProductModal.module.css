@@ -1,0 +1,222 @@
+.modalContent{
+  border:none;
+
+  border-radius:32px;
+
+  overflow:hidden;
+
+  background:#ffffff;
+
+  position:relative;
+}
+
+/* CLOSE BUTTON */
+
+.closeBtn{
+  position:absolute;
+
+  top:24px;
+  right:24px;
+
+  z-index:20;
+
+  background-color:#ffffff !important;
+
+  border-radius:50%;
+
+  padding:12px;
+}
+
+/* IMAGE SIDE */
+
+.imageWrapper{
+  background:
+  linear-gradient(
+    135deg,
+    #f8fafc,
+    #eef2f7
+  );
+
+  height:100%;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:60px;
+}
+
+.productImage{
+  width:100%;
+  height:auto;
+
+  max-height:500px;
+
+  object-fit:contain;
+
+  transition:0.4s ease;
+}
+
+/* CONTENT */
+
+.content{
+  padding:60px 50px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+
+  height:100%;
+}
+
+.topTag{
+  display:inline-block;
+
+  background:#ffefef;
+
+  color:#ff4d4d;
+
+  padding:10px 20px;
+
+  border-radius:30px;
+
+  font-size:14px;
+  font-weight:600;
+
+  margin-bottom:24px;
+
+  width:max-content;
+}
+
+.productTitle{
+  font-size:42px;
+
+  line-height:1.2;
+
+  color:var(--dark);
+
+  font-weight:800;
+
+  margin-bottom:24px;
+}
+
+.description{
+  color:var(--text);
+
+  line-height:32px;
+
+  font-size:16px;
+
+  margin-bottom:40px;
+}
+
+/* VARIANTS */
+
+.variantWrapper{
+  display:flex;
+
+  flex-wrap:wrap;
+
+  gap:14px;
+
+  margin-bottom:45px;
+}
+
+.variantBtn{
+  border:none;
+
+  background:#f1f5f9;
+
+  color:var(--dark);
+
+  padding:14px 20px;
+
+  border-radius:12px;
+
+  font-weight:600;
+
+  transition:0.35s ease;
+}
+
+.variantBtn:hover{
+  background:#ffe5e5;
+
+  color:#ff4d4d;
+
+  transform:translateY(-2px);
+}
+
+.activeVariant{
+  background:#ff4d4d;
+
+  color:#ffffff;
+}
+
+/* BUTTON */
+
+.inquiryBtn{
+  display:inline-flex;
+
+  align-items:center;
+  justify-content:center;
+
+  width:max-content;
+
+  background:#ff4d4d;
+
+  color:#ffffff;
+
+  padding:18px 34px;
+
+  border-radius:14px;
+
+  font-weight:600;
+
+  transition:0.35s ease;
+}
+
+.inquiryBtn:hover{
+  background:#e63946;
+
+  transform:translateY(-3px);
+
+  box-shadow:0 15px 35px rgba(255,77,77,0.25);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:991px){
+
+  .imageWrapper{
+    padding:40px;
+  }
+
+  .content{
+    padding:40px 30px;
+  }
+
+  .productTitle{
+    font-size:34px;
+  }
+
+}
+
+@media(max-width:576px){
+
+  .productTitle{
+    font-size:28px;
+  }
+
+  .description{
+    line-height:28px;
+  }
+
+  .variantBtn{
+    width:100%;
+  }
+
+  .inquiryBtn{
+    width:100%;
+  }
+
+}
