@@ -66,7 +66,10 @@ export default function AboutVisionMission() {
                   duration: 0.5,
                   delay: index * 0.2,
                 }}
-                viewport={{ once: true }}
+                viewport={{
+                  once: true,
+                  amount: 0.35
+                }}
               >
 
                 <div className={styles.iconBox}>

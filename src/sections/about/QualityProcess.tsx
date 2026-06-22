@@ -72,7 +72,10 @@ export default function QualityProcess() {
                 duration: 0.5,
                 delay: index * 0.15,
               }}
-              viewport={{ once: true }}
+              viewport={{
+                once: true,
+                amount: 0.35
+              }}
             >
 
               <div className={styles.numberBox}>

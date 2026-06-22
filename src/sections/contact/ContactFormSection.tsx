@@ -78,7 +78,10 @@ export default function ContactFormSection() {
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
+              viewport={{
+                once: true,
+                amount: 0.35
+              }}
             >
 
               <span className={styles.topTag}>
@@ -171,7 +174,10 @@ export default function ContactFormSection() {
               initial={{ opacity: 0, x: 40 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
+              viewport={{
+                once: true,
+                amount: 0.35
+              }}
             >
 
               <div className={styles.formTop}>

@@ -14,6 +14,8 @@ export default function Hero() {
         id="heroCarousel"
         className="carousel slide carousel-fade"
         data-bs-ride="carousel"
+        data-bs-interval="1500"
+        data-bs-pause="false"
       >
 
         {/* INDICATORS */}
@@ -96,8 +98,9 @@ export default function Hero() {
                       <Image
                         src={slide.image}
                         alt={slide.title}
-                        width={900}
-                        height={650}
+                        fill
+                        // quality={85}
+                        sizes="100vw"
                         className={styles.heroImage}
                         priority={index === 0}
                       />

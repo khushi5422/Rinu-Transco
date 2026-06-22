@@ -106,11 +106,11 @@ export default function Navbar() {
 
             </li>
 
-            <li className="nav-item">
+            {/* <li className="nav-item">
               <Link href="/gallery" className={`nav-link ${styles.navLink}`}>
                 Gallery
               </Link>
-            </li>
+            </li> */}
 
             <li className="nav-item">
               <Link href="/contact" className={`nav-link ${styles.navLink}`}>

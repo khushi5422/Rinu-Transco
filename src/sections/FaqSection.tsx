@@ -46,8 +46,11 @@ export default function FaqSection() {
               className={styles.leftContent}
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              viewport={{
+                once: true,
+                amount: 0.35
+              }}
             >
 
               <span className={styles.topTag}>
@@ -83,15 +86,17 @@ export default function FaqSection() {
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
-                  viewport={{ once: true }}
+                  viewport={{
+                    once: true,
+                    amount: 0.35
+                  }}
                 >
 
                   <h2 className="accordion-header">
 
                     <button
-                      className={`accordion-button ${
-                        index !== 0 ? 'collapsed' : ''
-                      } ${styles.accordionButton}`}
+                      className={`accordion-button ${index !== 0 ? 'collapsed' : ''
+                        } ${styles.accordionButton}`}
                       type="button"
                       data-bs-toggle="collapse"
                       data-bs-target={`#faq${index}`}
@@ -105,9 +110,8 @@ export default function FaqSection() {
 
                   <div
                     id={`faq${index}`}
-                    className={`accordion-collapse collapse ${
-                      index === 0 ? 'show' : ''
-                    }`}
+                    className={`accordion-collapse collapse ${index === 0 ? 'show' : ''
+                      }`}
                     data-bs-parent="#faqAccordion"
                   >
 

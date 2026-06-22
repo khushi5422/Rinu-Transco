@@ -7,6 +7,8 @@ import VisionMission from '@/sections/VisionMission'
 import CallToAction from '@/sections/CTA'
 import FaqSection from '@/sections/FaqSection'
 import ContactPreview from '@/sections/ContactPreview'
+import FeaturedProducts from '@/sections/FeaturedProducts'
+import Industries from '@/sections/Industries'
 
 
 export default function HomePage() {
@@ -14,7 +16,9 @@ export default function HomePage() {
     <>  
       <main>
         <Hero />
+       <FeaturedProducts/>
         <AboutPreview />
+        <Industries/>
         <ProductCategories />
         <WhyChooseUs />
         <QualityAssurance />

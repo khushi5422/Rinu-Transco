@@ -54,7 +54,10 @@ export default function ContactInfo() {
                   duration: 0.5,
                   delay: index * 0.1,
                 }}
-                viewport={{ once: true }}
+                viewport={{
+                  once: true,
+                  amount: 0.35
+                }}
               >
 
                 <div className={styles.iconBox}>

@@ -34,8 +34,8 @@ export default function ProductGrid() {
               key={category.id}
               href={`#${category.id}`}
               className={`${styles.categoryBtn} ${activeCategory === category.id
-                  ? styles.activeCategory
-                  : ''
+                ? styles.activeCategory
+                : ''
                 }`}
             >
               {category.title}
@@ -79,7 +79,10 @@ export default function ProductGrid() {
                     duration: 0.5,
                     delay: index * 0.1,
                   }}
-                  viewport={{ once: true }}
+                  viewport={{
+                    once: true,
+                    amount: 0.35
+                  }}
                 >
 
                   {/* IMAGE */}

@@ -4,7 +4,7 @@ export const heroSlides = [
     title: 'Precision Engineered Transformer Breathers',
     description:
       'High performance breather solutions designed to protect transformers and enhance operational reliability.',
-    image: '/images/hero-slide-1.png',
+    image: '/images/hero-slide-3.png',
   },
 
   {
