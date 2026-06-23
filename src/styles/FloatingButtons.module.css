@@ -1,0 +1,62 @@
+.floatingWrapper{
+  position:fixed;
+
+  right:25px;
+  bottom:25px;
+
+  display:flex;
+  flex-direction:column;
+
+  gap:14px;
+
+  z-index:9999;
+}
+
+/* WHATSAPP */
+
+.whatsappBtn{
+  width:62px;
+  height:62px;
+
+  border-radius:50%;
+
+  background:#25D366;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  color:#fff;
+
+  font-size:30px;
+
+  text-decoration:none;
+
+  box-shadow:
+  0 10px 30px rgba(37,211,102,0.35);
+
+  transition:0.35s ease;
+}
+
+.whatsappBtn:hover{
+  transform:translateY(-6px) scale(1.05);
+}
+
+
+/* MOBILE */
+
+@media(max-width:576px){
+
+  .floatingWrapper{
+    right:18px;
+    bottom:18px;
+  }
+
+  .whatsappBtn{
+    width:56px;
+    height:56px;
+
+    font-size:26px;
+  }
+
+}

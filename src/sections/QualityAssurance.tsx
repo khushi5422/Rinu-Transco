@@ -89,7 +89,7 @@ export default function QualityAssurance() {
             >
 
               <Image
-                src="/images/quality-image.webp"
+                src="/images/quality-image.png"
                 alt="Quality Assurance"
                 width={700}
                 height={550}

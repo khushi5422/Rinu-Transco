@@ -2,12 +2,53 @@
 
 import Link from 'next/link'
 import Image from 'next/image'
+import { useEffect } from 'react'
 import styles from '@/styles/navbar.module.css'
+import InquiryPanel from '@/components/InquiryPanel'
+import { useState } from 'react'
 
 export default function Navbar() {
+
+  const [openInquiry, setOpenInquiry] = useState(false)
+
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+
+    const handleScroll = () => {
+
+      if (window.scrollY > 40) {
+        setScrolled(true)
+      }
+      else {
+        setScrolled(false)
+      }
+
+    }
+
+    window.addEventListener(
+      'scroll',
+      handleScroll
+    )
+
+    return () => {
+      window.removeEventListener(
+        'scroll',
+        handleScroll
+      )
+    }
+
+  }, [])
+
   return (
     <nav
-      className={`navbar navbar-expand-lg fixed-top ${styles.customNavbar}`}
+      className={`
+    navbar
+    navbar-expand-lg
+    fixed-top
+    ${styles.customNavbar}
+    ${scrolled ? styles.scrolled : ''}
+  `}
     >
       <div className="container">
 
@@ -120,9 +161,16 @@ export default function Navbar() {
 
             {/* CTA BUTTON */}
             <li className="nav-item ms-lg-3 mt-3 mt-lg-0">
-              <a href="/contact" className={styles.quoteBtn}>
+              <button
+                className={styles.quoteBtn}
+                onClick={() => setOpenInquiry(true)}
+              >
                 Get Quote
-              </a>
+              </button>
+              <InquiryPanel
+                isOpen={openInquiry}
+                onClose={() => setOpenInquiry(false)}
+              />
             </li>
 
           </ul>

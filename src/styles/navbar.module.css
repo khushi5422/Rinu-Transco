@@ -1,105 +1,263 @@
-.customNavbar {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  padding: 14px 0;
-  transition: 0.3s ease;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+/* NAVBAR */
+
+.customNavbar{
+  padding:22px 0;
+
+  transition:
+  background 0.4s ease,
+  padding 0.4s ease,
+  box-shadow 0.4s ease,
+  backdrop-filter 0.4s ease;
+
+  background:transparent;
+
+  z-index:999;
 }
 
-.logo {
-  height: 58px;
-  width: auto;
-  object-fit: contain;
+/* SCROLLED STATE */
+
+.scrolled{
+  background:
+  rgba(7,16,40,0.72);
+
+  backdrop-filter:blur(16px);
+
+  box-shadow:
+  0 10px 40px rgba(0,0,0,0.16);
+
+  border-bottom:
+  1px solid rgba(255,255,255,0.06);
+
+  padding:14px 0;
 }
 
-.navLink {
-  color: var(--dark) !important;
-  font-size: 15px;
-  font-weight: 500;
-  margin-left: 18px;
-  transition: 0.3s ease;
-  position: relative;
+/* LOGO */
+
+.logo{
+  height:62px;
+
+  width:auto;
+
+  object-fit:contain;
+
+  transition:0.3s ease;
 }
 
-.navLink:hover {
-  color: var(--primary) !important;
+.scrolled .logo{
+  height:54px;
 }
 
-.dropdownMenu {
-  border: none;
+/* NAV LINKS */
 
-  padding: 14px;
+.navLink{
+  color:#0f172a !important;
 
-  border-radius: 18px;
+  font-size:15px;
 
-  background: #ffffff;
+  font-weight:500;
 
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+  margin-left:22px;
 
-  min-width: 240px;
+  transition:0.3s ease;
 
-  margin-top: 18px;
+  position:relative;
+
+  display:inline-flex;
+
+  align-items:center;
+
+  padding-bottom:6px !important;
 }
 
-.dropdownItem {
-  padding: 14px 18px;
-
-  border-radius: 12px;
-
-  font-weight: 500;
-
-  transition: 0.3s ease;
+.scrolled .navLink{
+  color:#ffffff !important;
 }
 
-.dropdownItem:hover {
-  background: #ffefef;
-
-  color: #ff4d4d;
+.navLink:hover{
+  color:#ff5a5f !important;
 }
 
-.navLink::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 0%;
-  height: 2px;
-  background: var(--primary);
-  transition: 0.3s;
+/* NORMAL LINK UNDERLINE */
+
+.navLink::after{
+  content:'';
+
+  position:absolute;
+
+  left:0;
+  bottom:0;
+
+  width:0%;
+
+  height:2px;
+
+  border-radius:10px;
+
+  background:#ff5a5f;
+
+  transition:width 0.35s ease;
 }
 
-.navLink:hover::after {
-  width: 100%;
+.navLink:hover::after{
+  width:100%;
 }
 
-.quoteBtn {
-  background: var(--primary);
-  color: var(--white);
-  padding: 11px 24px;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  transition: 0.3s ease;
-  display: inline-block;
+/* PRODUCTS DROPDOWN */
+
+.navItem{
+  position:relative;
 }
 
-.quoteBtn:hover {
-  background: var(--dark);
-  transform: translateY(-2px);
+/* REMOVE BOOTSTRAP ARROW */
+
+.navItem :global(.dropdown-toggle)::after{
+  display:none !important;
 }
 
-@media (max-width: 991px) {
-  .customNavbar {
-    padding: 12px 0;
+/* PRODUCTS UNDERLINE */
+
+.navItem :global(.dropdown-toggle)::before{
+  content:'';
+
+  position:absolute;
+
+  left:0;
+  bottom:0;
+
+  width:0%;
+
+  height:2px;
+
+  background:#ff5a5f;
+
+  border-radius:10px;
+
+  transition:width 0.35s ease;
+}
+
+.navItem :global(.dropdown-toggle):hover::before{
+  width:100%;
+}
+
+/* DROPDOWN */
+
+.dropdownMenu{
+  border:none;
+
+  padding:14px;
+
+  border-radius:24px;
+
+  background:
+  rgba(255,255,255,0.96);
+
+  backdrop-filter:blur(18px);
+
+  box-shadow:
+  0 20px 60px rgba(0,0,0,0.12);
+
+  min-width:250px;
+
+  margin-top:20px;
+}
+
+.dropdownItem{
+  padding:14px 18px;
+
+  border-radius:14px;
+
+  font-weight:500;
+
+  transition:0.3s ease;
+}
+
+.dropdownItem:hover{
+  background:#fff1f1;
+
+  color:#ff4d4d;
+}
+
+/* CTA BUTTON */
+
+.quoteBtn{
+  border:none;
+
+  background:
+  linear-gradient(
+    135deg,
+    #ff4d4d,
+    #ff6b57
+  );
+
+  color:#fff;
+
+  padding:13px 28px;
+
+  border-radius:999px;
+
+  font-size:14px;
+
+  font-weight:700;
+
+  transition:0.35s ease;
+
+  box-shadow:
+  0 10px 30px rgba(255,77,77,0.25);
+}
+
+.quoteBtn:hover{
+  transform:
+  translateY(-3px);
+
+  box-shadow:
+  0 18px 40px rgba(255,77,77,0.35);
+}
+
+/* MOBILE TOGGLE */
+
+.customNavbar :global(.navbar-toggler){
+  border:none;
+
+  box-shadow:none;
+}
+
+.customNavbar :global(.navbar-toggler-icon){
+  filter:none;
+}
+
+.scrolled :global(.navbar-toggler-icon){
+  filter:invert(1);
+}
+
+/* MOBILE MENU */
+
+@media(max-width:991px){
+
+  .customNavbar{
+    padding:16px 0;
+
+    background:
+    rgba(7,16,40,0.92);
+
+    backdrop-filter:blur(16px);
   }
 
-  .navLink {
-    margin-left: 0;
-    padding: 12px 0 !important;
+  .navLink{
+    margin-left:0;
+
+    padding:14px 0 !important;
   }
 
-  .quoteBtn {
-    width: 100%;
-    text-align: center;
+  .dropdownMenu{
+    background:#ffffff;
+
+    margin-top:10px;
   }
+
+  .quoteBtn{
+    width:100%;
+
+    margin-top:10px;
+  }
+
 }

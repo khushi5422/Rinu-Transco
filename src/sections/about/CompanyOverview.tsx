@@ -31,7 +31,7 @@ export default function CompanyOverview() {
             >
 
               <Image
-                src="/images/company-overview.webp"
+                src="/images/company-overview.png"
                 alt="Company Overview"
                 width={800}
                 height={700}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import "bootstrap/dist/css/bootstrap.min.css";
+import 'bootstrap-icons/font/bootstrap-icons.css'
 
 import "./globals.css";
 
@@ -8,6 +9,7 @@ import BootstrapClient from "./bootstrap";
 
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FloatingButtons from "@/components/FloatingButtons";
 
 export const metadata: Metadata = {
   title: "Rinu Transco",
@@ -38,6 +40,8 @@ export default function RootLayout({
         <BootstrapClient />
 
         <Navbar />
+
+        <FloatingButtons />
 
         {children}
 
