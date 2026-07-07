@@ -119,4 +119,42 @@ export const productCategories = [
     ],
   },
 
+  {
+    id: 'special-type',
+
+    title: 'Special Type',
+
+    coverImage:
+      '/images/metal-type-products.png',
+
+    variants: [
+
+      {
+        name: '250 Gram Metal Breather',
+        image:
+          '/images/products/metal-type-250gm.png',
+      },
+    ],
+  },
+
+  {
+    id: 'radiator-valve',
+
+    title: 'Radiator Valve',
+
+    coverImage:
+      '/images/metal-type-products.png',
+
+    variants: [
+
+      {
+        name: '250 Gram Metal Breather',
+        image:
+          '/images/products/metal-type-250gm.png',
+      },
+    ],
+  },
+
+  
+
 ]

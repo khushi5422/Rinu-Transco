@@ -10,6 +10,7 @@ import BootstrapClient from "./bootstrap";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
+import PageTransition from "@/components/PageTransition";
 
 export const metadata: Metadata = {
   title: "Rinu Transco",
@@ -42,8 +43,10 @@ export default function RootLayout({
         <Navbar />
 
         <FloatingButtons />
+        <PageTransition>
+          {children}
+        </PageTransition>
 
-        {children}
 
         <Footer />
 

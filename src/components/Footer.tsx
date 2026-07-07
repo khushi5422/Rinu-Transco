@@ -1,61 +1,96 @@
 import Link from 'next/link'
-import Image from 'next/image'
+
+import {
+  FaWhatsapp,
+  FaInstagram,
+  FaLinkedin,
+  FaPhoneAlt,
+  FaEnvelope,
+  FaMapMarkerAlt,
+} from 'react-icons/fa'
+
 import styles from '@/styles/footer.module.css'
 
 export default function Footer() {
+
   return (
-    <footer className={styles.footerArea}>
+
+    <footer className={styles.footer}>
 
       <div className="container">
 
         <div className="row gy-5">
 
-          {/* COMPANY INFO */}
-          <div className="col-lg-4">
-            <Image
-              src="/logo.png"
-              alt="Rinu Transco"
-              width={180}
-            height={80}
-              className={styles.footerLogo}
-              priority
-            />
+          {/* COMPANY */}
 
-            <p className={styles.footerText}>
-              Leading manufacturer of transformer breathers
-              delivering reliable moisture protection solutions
-              for power and electrical industries.
+          <div className="col-lg-4">
+
+            <div className={styles.logoWrap}>
+
+              <img
+                src="/logo.png"
+                alt="Rinu Transco"
+                className={styles.logo}
+              />
+
+            </div>
+
+            <p className={styles.about}>
+
+              Rinu Transco is leading manufacturer of transformer breathers delivering reliable moisture protection solutions for power and electrical industries.
+
             </p>
+
+            <div className={styles.socials}>
+
+              <a href="#">
+                <FaWhatsapp />
+              </a>
+
+              <a href="#">
+                <FaInstagram />
+              </a>
+
+              <a href="#">
+                <FaLinkedin />
+              </a>
+
+            </div>
 
           </div>
 
-          {/* QUICK LINKS */}
-          <div className="col-lg-2 col-md-6">
+          {/* LINKS */}
 
-            <h5 className={styles.footerTitle}>
+          <div className="col-6 col-lg-2">
+
+            <h4 className={styles.heading}>
               Quick Links
-            </h5>
+            </h4>
 
-            <ul className={styles.footerList}>
+            <ul className={styles.links}>
 
               <li>
-                <Link href="/">Home</Link>
+                <Link href="/">
+                  Home
+                </Link>
               </li>
 
               <li>
-                <Link href="/about">About</Link>
+                <Link href="/about">
+                  About
+                </Link>
               </li>
 
               <li>
-                <Link href="/products">Products</Link>
+                <Link href="/products">
+                  Products
+                </Link>
               </li>
 
               <li>
-                <Link href="/gallery">Gallery</Link>
-              </li>
-
-              <li>
-                <Link href="/contact">Contact</Link>
+                <Link href="/contact">
+                  Contact
+                </Link>
               </li>
 
             </ul>
@@ -63,51 +98,109 @@ export default function Footer() {
           </div>
 
           {/* PRODUCTS */}
-          <div className="col-lg-3 col-md-6">
 
-            <h5 className={styles.footerTitle}>
+          <div className="col-6 col-lg-3">
+
+            <h4 className={styles.heading}>
               Products
-            </h5>
+            </h4>
 
-            <ul className={styles.footerList}>
-              <li>Silica Gel Breathers</li>
-              <li>Metal View Breathers</li>
-              <li>Transformer Accessories</li>
+            <ul className={styles.links}>
+
+              <li>
+                <a href="/products">
+                  Clear View Breathers
+                </a>
+              </li>
+
+              <li>
+                <a href="/products">
+                  Silica Gel
+                </a>
+              </li>
+
+              <li>
+                <a href="/products">
+                  Metal Type Breathers
+                </a>
+              </li>
+
+              <li>
+                <a href="/products">
+                  Butterfly Valves
+                </a>
+              </li>
+
             </ul>
 
           </div>
 
           {/* CONTACT */}
+
           <div className="col-lg-3">
 
-            <h5 className={styles.footerTitle}>
-              Contact
-            </h5>
+            <h4 className={styles.heading}>
+              Contact Us
+            </h4>
 
-            <p className={styles.footerText}>
-              2, Chirag Estate, B/h.Reva Bhai Estate, Sureliya Estate Road, Amraiwadi, Ahmedabad-380026. GUJARAT - INDIA
-            </p>
+            <ul className={styles.contactInfo}>
 
-            <p className={styles.footerText}>
-              rinutransco@gmail.com
-            </p>
+              <li>
 
-            <p className={styles.footerText}>
-              +91 97379 87812
-              +91 98796 11726
-            </p>
+                <FaPhoneAlt />
+
+                <span>
+                  +91 97379 87812  +91 98796 11726
+                </span>
+
+              </li>
+
+              <li>
+
+                <FaEnvelope />
+
+                <span>
+                 rinutransco@gmail.com
+                </span>
+
+              </li>
+
+              <li>
+
+                <FaMapMarkerAlt />
+
+                <span>
+                  2, Chirag Estate, B/h.Reva Bhai Estate, Sureliya Estate Road, Amraiwadi, Ahmedabad-380026. GUJARAT - INDIA
+                </span>
+
+              </li>
+
+            </ul>
 
           </div>
 
         </div>
 
-        {/* COPYRIGHT */}
-        <div className={styles.footerBottom}>
-          © 2026 Rinu Transco. All Rights Reserved.
+      </div>
+
+      {/* BOTTOM BAR */}
+
+      <div className={styles.bottomBar}>
+
+        <div className="container">
+
+          <p>
+
+            © 2026 Rinu Transco.
+            All Rights Reserved.
+
+          </p>
+
         </div>
 
       </div>
 
     </footer>
+
   )
 }

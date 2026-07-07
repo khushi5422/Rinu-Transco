@@ -8,6 +8,27 @@ html{
   scroll-behavior:smooth;
 }
 
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:#020617;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#ff4d4d;
+
+  border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:#ff6b57;
+}
+
+
 body{
   font-family:Arial, Helvetica, sans-serif;
   background:#F8FAFC;

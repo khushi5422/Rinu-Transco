@@ -110,7 +110,7 @@ export default function Navbar() {
                 <li>
                   <a
                     className={`dropdown-item ${styles.dropdownItem}`}
-                    href="/products#clear-view"
+                    href="/products"
                   >
                     Clear View Type
                   </a>
@@ -119,7 +119,7 @@ export default function Navbar() {
                 <li>
                   <a
                     className={`dropdown-item ${styles.dropdownItem}`}
-                    href="/products#metal-type"
+                    href="/products"
                   >
                     Metal Type
                   </a>
@@ -128,7 +128,7 @@ export default function Navbar() {
                 <li>
                   <a
                     className={`dropdown-item ${styles.dropdownItem}`}
-                    href="/products#special-type"
+                    href="/products"
                   >
                     Special Type
                   </a>
@@ -137,7 +137,7 @@ export default function Navbar() {
                 <li>
                   <a
                     className={`dropdown-item ${styles.dropdownItem}`}
-                    href="/products#radiator-valve"
+                    href="/products"
                   >
                     Radiator Valve
                   </a>

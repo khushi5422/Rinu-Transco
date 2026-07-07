@@ -6,29 +6,16 @@ import Image from 'next/image'
 
 import styles from '@/styles/Product/ProductModal.module.css'
 
-type Variant = {
-  name: string
-  image: string
-}
-
-type Category = {
-  id: string
-  title: string
-  coverImage: string
-  variants: Variant[]
-}
-
-type ProductModalProps = {
-  category: Category
+interface ProductModalProps {
+  category: any
 }
 
 export default function ProductModal({
   category,
 }: ProductModalProps) {
 
-  const [activeVariant, setActiveVariant] = useState(
-    category.variants[0]
-  )
+  const [activeProduct, setActiveProduct] =
+    useState(category.variants[0])
 
   return (
 
@@ -39,30 +26,34 @@ export default function ProductModal({
       aria-hidden="true"
     >
 
-      <div className="modal-dialog modal-dialog-centered modal-xl">
+      <div className={`modal-dialog modal-xl ${styles.modalWrapper}`}>
 
         <div className={`modal-content ${styles.modalContent}`}>
 
           {/* CLOSE */}
+
           <button
             type="button"
-            className={`btn-close ${styles.closeBtn}`}
+            className={styles.closeBtn}
             data-bs-dismiss="modal"
             aria-label="Close"
-          ></button>
+          >
+            ✕
+          </button>
 
           <div className="row g-0">
 
             {/* LEFT IMAGE */}
+
             <div className="col-lg-6">
 
-              <div className={styles.imageWrapper}>
+              <div className={styles.imageSection}>
 
                 <Image
-                  src={activeVariant.image}
-                  alt={activeVariant.name}
-                  width={700}
-                  height={700}
+                  src={activeProduct.image}
+                  alt={activeProduct.name}
+                  width={900}
+                  height={900}
                   className={styles.productImage}
                 />
 
@@ -71,40 +62,43 @@ export default function ProductModal({
             </div>
 
             {/* RIGHT CONTENT */}
+
             <div className="col-lg-6">
 
-              <div className={styles.content}>
+              <div className={styles.contentSection}>
 
-                <span className={styles.topTag}>
+                <span className={styles.categoryBadge}>
                   {category.title}
                 </span>
 
                 <h2 className={styles.productTitle}>
-                  {activeVariant.name}
+                  {activeProduct.name}
                 </h2>
 
+                {/* REMOVE THIS IF YOU DON'T WANT DESCRIPTION */}
+
+                {/* 
                 <p className={styles.description}>
-                  Premium industrial transformer breather
-                  engineered for moisture protection,
-                  durability, and reliable performance.
+                  {activeProduct.description}
                 </p>
+                */}
 
-                {/* VARIANTS */}
-                <div className={styles.variantWrapper}>
+                {/* VARIANT BUTTONS */}
 
-                  {category.variants.map((variant, index) => (
+                <div className={styles.variantGrid}>
+
+                  {category.variants.map((item: any) => (
 
                     <button
-                      key={index}
-                      className={`${styles.variantBtn} ${
-                        activeVariant.name === variant.name
+                      key={item.name}
+                      className={`${styles.variantBtn} ${activeProduct.name === item.name
                           ? styles.activeVariant
                           : ''
-                      }`}
-                      onClick={() => setActiveVariant(variant)}
+                        }`}
+                      onClick={() => setActiveProduct(item)}
                     >
 
-                      {variant.name}
+                      {item.name}
 
                     </button>
 
@@ -112,12 +106,36 @@ export default function ProductModal({
 
                 </div>
 
-                {/* BUTTON */}
+                {/* WHATSAPP BUTTON */}
+
                 <a
-                  href="/contact"
+                  href={`https://wa.me/91YOURNUMBER?text=Hello, I want inquiry for ${activeProduct.name}`}
+                  target="_blank"
                   className={styles.inquiryBtn}
                 >
-                  Send Inquiry
+                  <span>Send Inquiry</span>
+
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                  >
+                    <path
+                      d="M5 12H19"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+
+                    <path
+                      d="M13 6L19 12L13 18"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </a>
 
               </div>
@@ -133,4 +151,5 @@ export default function ProductModal({
     </div>
 
   )
+
 }
