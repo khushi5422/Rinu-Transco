@@ -125,14 +125,49 @@ export const productCategories = [
     title: 'Special Type',
 
     coverImage:
-      '/images/metal-type-products.png',
+      '/images/products/500gm-metal-body-without-colour.png',
 
     variants: [
 
       {
-        name: '250 Gram Metal Breather',
+        name: '5 kg SS Body with U-bend',
         image:
-          '/images/products/metal-type-250gm.png',
+          '/images/products/5kg-ss-body-with-u-bend.png',
+      },
+      {
+        name: '500 gm Metal Body Without Colour',
+        image:
+          '/images/products/500gm-metal-body-without-colour.png',
+      },
+      {
+        name: '1 kg Top Roof Cover',
+        image:
+          '/images/products/1kg-toproof-cover.png',
+      },
+      {
+        name: '650 gm Gear Box Breather',
+        image:
+          '/images/products/gearbox-breather-650gm.png',
+      },
+      {
+        name: '250 gm Gear Box Breather',
+        image:
+          '/images/products/gearbox-breather-250gm.png',
+      },
+      {
+        name: '250 gm Flange With 115-OD,85-PCD',
+        image:
+          '/images/products/250gm-flange-with-115-OD-85-pcd.png',
+      },
+      {
+        name: '500 gm Top Roof Cover',
+        image:
+          '/images/products/500gm-toproof-cover.png',
+      },
+      {
+        name: '5 kg Series Breather',
+        image:
+          '/images/products/5kg-series-breather.png',
       },
     ],
   },
@@ -143,14 +178,24 @@ export const productCategories = [
     title: 'Radiator Valve',
 
     coverImage:
-      '/images/metal-type-products.png',
+      '/images/products/50-butterfly-valve.png',
 
     variants: [
 
       {
-        name: '250 Gram Metal Breather',
+        name: 'Butterfly Valve (With Plane groove)',
         image:
-          '/images/products/metal-type-250gm.png',
+          '/images/products/butterfly-valve.png',
+      },
+      {
+        name: 'Butterfly Valve (With L groove)',
+        image:
+          '/images/products/butterfly-valve-l-groove.png',
+      },
+      {
+        name: '50mm Butterfly Valve (With L groove)',
+        image:
+          '/images/products/50-butterfly-valve.png',
       },
     ],
   },

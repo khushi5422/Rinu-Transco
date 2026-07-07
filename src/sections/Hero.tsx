@@ -51,9 +51,12 @@ export default function Hero() {
                   <div className="col-lg-5">
 
                     <motion.div
-                      initial={{ opacity: 0, y: 40 }}
+                      initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.8 }}
+                      transition={{
+                        duration: 0.5,
+                        ease: 'easeOut',
+                      }}
                     >
 
                       <span className={styles.topTag}>
@@ -99,10 +102,10 @@ export default function Hero() {
                         src={slide.image}
                         alt={slide.title}
                         fill
-                        // quality={85}
-                        sizes="100vw"
-                        className={styles.heroImage}
                         priority={index === 0}
+                        quality={90}
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className={styles.heroImage}
                       />
 
                     </div>

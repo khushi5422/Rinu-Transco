@@ -132,7 +132,7 @@ export default function ContactHero() {
 
                 <div>
 
-                  <h3>15+</h3>
+                  <h3>30+</h3>
 
                   <p>
                     Years Experience
@@ -142,10 +142,10 @@ export default function ContactHero() {
 
                 <div>
 
-                  <h3>500+</h3>
+                  <h3>100+</h3>
 
                   <p>
-                    Projects Delivered
+                   Clients
                   </p>
 
                 </div>

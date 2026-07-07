@@ -94,7 +94,13 @@ export default function Navbar() {
               </Link>
             </li>
 
-            <li className={`nav-item dropdown ${styles.navItem}`}>
+            <li className="nav-item">
+              <Link href="/products" className={`nav-link ${styles.navLink}`}>
+                Products
+              </Link>
+            </li>
+
+            {/* <li className={`nav-item dropdown ${styles.navItem}`}>
 
               <a
                 className={`nav-link dropdown-toggle ${styles.navLink}`}
@@ -145,7 +151,7 @@ export default function Navbar() {
 
               </ul>
 
-            </li>
+            </li> */}
 
             {/* <li className="nav-item">
               <Link href="/gallery" className={`nav-link ${styles.navLink}`}>

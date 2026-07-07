@@ -20,34 +20,43 @@ const featuredProducts = [
 
   {
     id: 1,
-    title: 'Clear View Breather',
-    image: '/images/products/metal-type-1kg.png',
+    title: '250 gram Clear View Breather',
+    image: '/images/products/clear-view-250gm.png',
   },
 
   {
     id: 2,
-    title: 'Silica Gel Breather',
-    image: '/images/products/clear-view-15kg.png',
+    title: '500 gram Clear View Breather',
+    image: '/images/products/clear-view-500gm.png',
   },
 
   {
     id: 3,
-    title: 'Oil Cup Breather',
+    title: '250 gram Metal View Breather',
     image: '/images/products/metal-type-250gm.png',
   },
 
   {
     id: 4,
-    title: 'Transformer Breather',
-    image: '/images/products/clear-view-5kg.png',
+    title: '500 gram Metal View Breather',
+    image: '/images/products/metal-type-500gm.png',
   },
 
   {
     id: 5,
-    title: 'Industrial Air Breather',
-    image: '/images/products/metal-type-500gm.png',
+    title: '1 kg Top Roof Cover',
+    image: '/images/products/1kg-toproof-cover.png',
   },
-
+  {
+    id: 6,
+    title: 'Gear Box Breather 650 gm',
+    image: '/images/products/gearbox-breather-250gm.png',
+  },
+  {
+    id: 7,
+    title: '500gm Top Roof Cover',
+    image: '/images/products/500gm-toproof-cover.png',
+  },
 ]
 
 export default function FeaturedProducts() {

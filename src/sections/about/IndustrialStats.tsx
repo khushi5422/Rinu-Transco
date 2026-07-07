@@ -11,9 +11,9 @@ const stats = [
     label: 'Years Experience',
   },
   {
-    number: 500,
+    number: 100,
     suffix: '+',
-    label: 'Projects Delivered',
+    label: 'Clients',
   },
   {
     number: 100,

@@ -41,7 +41,7 @@ export default function CompanyOverview() {
               {/* FLOATING CARD */}
               <div className={styles.floatingCard}>
 
-                <h3>15+</h3>
+                <h3>30+</h3>
 
                 <p>
                   Years Manufacturing Experience

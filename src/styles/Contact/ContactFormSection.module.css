@@ -6,6 +6,66 @@
 
 /* LEFT */
 
+.iconBox{
+  width:62px;
+  height:62px;
+
+  min-width:62px;
+
+  border-radius:18px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background:
+  linear-gradient(
+    135deg,
+    #ff4d4d,
+    #ff7b54
+  );
+
+  box-shadow:
+  0 14px 35px rgba(255,77,77,0.22);
+}
+
+.iconBox i{
+  font-size:28px;
+
+  color:#ffffff;
+
+  line-height:1;
+}
+
+.featureCard h4{
+  font-size:22px;
+
+  font-weight:700;
+
+  color:#0f172a;
+
+  margin-bottom:8px;
+}
+
+.featureCard p{
+  margin:0;
+
+  font-size:16px;
+
+  line-height:1.7;
+
+  color:#64748b;
+}
+
+.featureCard:hover .iconBox{
+  transform:
+  translateY(-4px)
+  rotate(-4deg);
+
+  box-shadow:
+  0 22px 45px rgba(255,77,77,0.28);
+}
+
 .topTag{
   display:inline-block;
 
@@ -52,8 +112,39 @@
 
   flex-direction:column;
 
-  gap:18px;
+  gap:22px;
+
+  margin-top:40px;
 }
+
+.featureCard{
+  display:flex;
+
+  align-items:flex-start;
+
+  gap:20px;
+
+  padding:22px 24px;
+
+  border-radius:24px;
+
+  background:#ffffff;
+
+  border:1px solid #edf2f7;
+
+  transition:0.35s ease;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.04);
+}
+
+.featureCard:hover{
+  transform:translateY(-6px);
+
+  box-shadow:
+  0 20px 50px rgba(0,0,0,0.08);
+}
+
 
 .featureItem{
   display:flex;

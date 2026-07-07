@@ -75,8 +75,6 @@ export default function ProductModal({
                   {activeProduct.name}
                 </h2>
 
-                {/* REMOVE THIS IF YOU DON'T WANT DESCRIPTION */}
-
                 {/* 
                 <p className={styles.description}>
                   {activeProduct.description}
@@ -109,7 +107,7 @@ export default function ProductModal({
                 {/* WHATSAPP BUTTON */}
 
                 <a
-                  href={`https://wa.me/91YOURNUMBER?text=Hello, I want inquiry for ${activeProduct.name}`}
+                  href={`https://wa.me/919737987812?text=Hello, I want inquiry for ${activeProduct.name}`}
                   target="_blank"
                   className={styles.inquiryBtn}
                 >

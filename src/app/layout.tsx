@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import "bootstrap/dist/css/bootstrap.min.css";
 import 'bootstrap-icons/font/bootstrap-icons.css'
-
+import 'remixicon/fonts/remixicon.css'
 import "./globals.css";
 
 import BootstrapClient from "./bootstrap";
