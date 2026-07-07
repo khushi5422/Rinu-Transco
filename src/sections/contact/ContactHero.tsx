@@ -87,7 +87,7 @@ export default function ContactHero() {
 
                   <span>Call Us</span>
 
-                  <h4>+91 98765 43210</h4>
+                  <h4>+91 98796 11726</h4>
 
                 </div>
 
@@ -104,7 +104,7 @@ export default function ContactHero() {
 
                   <span>Email Address</span>
 
-                  <h4>info@rinutransco.com</h4>
+                  <h4>rinutransco@gmail.com</h4>
 
                 </div>
 
