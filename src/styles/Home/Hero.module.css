@@ -4,16 +4,6 @@
   background: #f8f9fc;
 }
 
-.topTag {
-  display: inline-block;
-  font-size: 14px;
-  font-weight: 700;
-  color: #d61f12;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 18px;
-}
-
 .heroTitle {
   font-size: 64px;
   line-height: 1.1;

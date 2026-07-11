@@ -1,8 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
-
-import emailjs from '@emailjs/browser'
+import { useState } from 'react'
 
 import { motion } from 'framer-motion'
 
@@ -10,54 +8,117 @@ import styles from '@/styles/Contact/ContactFormSection.module.css'
 
 export default function ContactFormSection() {
 
-  const formRef = useRef<HTMLFormElement>(null)
-
   const [loading, setLoading] = useState(false)
 
   const [message, setMessage] = useState('')
 
+  const [showPopup, setShowPopup] = useState(false)
+
   const handleSubmit = async (
-    e: React.FormEvent
+    e: React.FormEvent<HTMLFormElement>
   ) => {
 
     e.preventDefault()
 
-    if (!formRef.current) return
+    const form = e.currentTarget
+
+    const formData = new FormData(form)
+
+    const data = {
+
+      user_name: formData.get('user_name'),
+
+      user_email: formData.get('user_email'),
+
+      user_phone: formData.get('user_phone'),
+
+      company_name: formData.get('company_name'),
+
+      message: formData.get('message'),
+
+    }
 
     try {
 
       setLoading(true)
 
-      await emailjs.sendForm(
+      const response = await fetch('/api/contact', {
 
-        process.env
-          .NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+        method: 'POST',
 
-        process.env
-          .NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+        headers: {
 
-        formRef.current,
+          'Content-Type': 'application/json',
 
-        process.env
-          .NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+        },
 
-      )
+        body: JSON.stringify(data),
 
-      setMessage('Message sent successfully!')
+      })
 
-      formRef.current.reset()
+      const result = await response.json()
 
-    } catch (error) {
+      if (!result.success) {
 
-      setMessage('Something went wrong.')
+        throw new Error('Failed')
 
-    } finally {
+      }
+
+      setShowPopup(true)
+
+      setMessage('')
+
+      form.reset()
+
+      const whatsappMessage = `Hello Rinu Transco,
+
+I would like to make an inquiry.
+
+Name: ${data.user_name}
+
+Email: ${data.user_email}
+
+Phone: ${data.user_phone}
+
+Company: ${data.company_name}
+
+Message:
+
+${data.message}`
+
+      setTimeout(() => {
+
+        window.open(
+
+          `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`,
+
+          '_blank'
+
+        )
+
+        setShowPopup(false)
+
+      }, 2000)
+
+    }
+
+    catch (error) {
+
+      console.error(error)
+
+      setMessage('Unable to send inquiry. Please try again.')
+
+    }
+
+    finally {
 
       setLoading(false)
 
       setTimeout(() => {
+
         setMessage('')
-      }, 3000)
+
+      }, 4000)
 
     }
 
@@ -194,7 +255,6 @@ export default function ContactFormSection() {
               </div>
 
               <form
-                ref={formRef}
                 onSubmit={handleSubmit}
               >
 
@@ -284,6 +344,45 @@ export default function ContactFormSection() {
                 </div>
 
               </form>
+
+              {showPopup && (
+
+                <div className={styles.successOverlay}>
+
+                  <div className={styles.successPopup}>
+
+                    <div className={styles.successIcon}>
+
+                      ✓
+
+                    </div>
+
+                    <h3>
+
+                      Inquiry Sent Successfully
+
+                    </h3>
+
+                    <p>
+
+                      Thank you for contacting
+                      <strong> Rinu Transco.</strong>
+
+                    </p>
+
+                    <p>
+
+                      Redirecting you to WhatsApp...
+
+                    </p>
+
+                    <div className={styles.loader}></div>
+
+                  </div>
+
+                </div>
+
+              )}
 
             </motion.div>
 

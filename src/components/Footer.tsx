@@ -28,7 +28,7 @@ export default function Footer() {
             <div className={styles.logoWrap}>
 
               <img
-                src="/logo.png"
+                src="/logo.svg"
                 alt="Rinu Transco"
                 className={styles.logo}
               />

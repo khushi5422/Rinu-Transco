@@ -55,10 +55,10 @@ export default function Navbar() {
         {/* LOGO */}
         <Link href="/" className="navbar-brand">
           <Image
-            src="/logo.png"
+            src="/logo.svg"
             alt="Rinu Transco"
             width={180}
-            height={60}
+            height={80}
             className={styles.logo}
             priority
           />

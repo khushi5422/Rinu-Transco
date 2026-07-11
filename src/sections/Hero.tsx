@@ -59,10 +59,6 @@ export default function Hero() {
                       }}
                     >
 
-                      <span className={styles.topTag}>
-                        Rinu Transco
-                      </span>
-
                       <h1 className={styles.heroTitle}>
                         {slide.title}
                       </h1>

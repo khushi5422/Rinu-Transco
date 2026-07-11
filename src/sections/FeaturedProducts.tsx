@@ -83,16 +83,15 @@ export default function FeaturedProducts() {
             Featured Products
           </span>
 
-          <h2 className={styles.sectionTitle}>
-            Premium Industrial
-            Product Range
+          {/* <h2 className={styles.sectionTitle}>
+            Premium Industrial Product Range
           </h2>
 
           <p className={styles.sectionText}>
             Explore our high-quality transformer
             breather solutions engineered for
             industrial performance and reliability.
-          </p>
+          </p> */}
 
         </motion.div>
 

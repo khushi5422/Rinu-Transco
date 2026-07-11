@@ -234,6 +234,141 @@ textarea.formControl{
   box-shadow:0 15px 35px rgba(255,77,77,0.25);
 }
 
+/* SUCCESS POPUP */
+
+.successOverlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.55);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:9999;
+
+    backdrop-filter:blur(8px);
+
+}
+
+.successPopup{
+
+    width:420px;
+
+    max-width:90%;
+
+    background:#fff;
+
+    border-radius:26px;
+
+    padding:45px 35px;
+
+    text-align:center;
+
+    animation:popup .35s ease;
+
+}
+
+@keyframes popup{
+
+from{
+
+transform:scale(.8);
+
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+
+.successIcon{
+
+width:80px;
+
+height:80px;
+
+margin:auto;
+
+border-radius:50%;
+
+background:#22c55e;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:40px;
+
+color:#fff;
+
+margin-bottom:25px;
+
+}
+
+.successPopup h3{
+
+font-size:28px;
+
+font-weight:700;
+
+margin-bottom:14px;
+
+color:#0f172a;
+
+}
+
+.successPopup p{
+
+color:#64748b;
+
+margin-bottom:10px;
+
+line-height:1.7;
+
+}
+
+.loader{
+
+width:45px;
+
+height:45px;
+
+border-radius:50%;
+
+margin:28px auto 0;
+
+border:4px solid #e5e7eb;
+
+border-top-color:#25D366;
+
+animation:spin .8s linear infinite;
+
+}
+
+@keyframes spin{
+
+to{
+
+transform:rotate(360deg);
+
+}
+}
+
 /* RESPONSIVE */
 
 @media(max-width:991px){
