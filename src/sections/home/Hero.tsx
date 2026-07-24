@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import { Carousel } from "react-responsive-carousel";
 import Link from "next/link";
 import Image from "next/image";
-import styles from '@/styles/home/Hero.module.css'
+import styles from '@/styles/Home/Hero.module.css'
 
 const images = [
   {
