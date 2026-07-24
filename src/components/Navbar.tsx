@@ -58,7 +58,7 @@ export default function Navbar() {
             src="/logo.svg"
             alt="Rinu Transco"
             width={180}
-            height={80}
+            height={60}
             className={styles.logo}
             priority
           />

@@ -41,11 +41,12 @@ export default function RootLayout({
         <BootstrapClient />
 
         <Navbar />
-
-        <FloatingButtons />
-        <PageTransition>
-          {children}
-        </PageTransition>
+        <main className="layout-main">
+          <FloatingButtons />
+          <PageTransition>
+            {children}
+          </PageTransition>
+        </main>
 
 
         <Footer />

@@ -5,124 +5,182 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 
 import styles from '@/styles/Contact/ContactFormSection.module.css'
+import { sendWhatsAppInquiry } from '@/components/whatsapp';
+import { sendInquiryEmail } from '@/components/email';
 
 export default function ContactFormSection() {
 
-  const [loading, setLoading] = useState(false)
 
-  const [message, setMessage] = useState('')
+  const [loading, setLoading] = useState(false);
 
-  const [showPopup, setShowPopup] = useState(false)
+  const [success, setSuccess] = useState('');
+
+  const [formData, setFormData] = useState({
+
+    user_name: "",
+    user_email: "",
+    user_phone: "",
+    user_company: "",
+    message: ""
+
+  });
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+
+    const {
+      name,
+      value
+    } = e.target;
+
+
+    setFormData(prev => ({
+
+      ...prev,
+      [name]: value
+
+    }));
+
+  };
 
   const handleSubmit = async (
     e: React.FormEvent<HTMLFormElement>
   ) => {
 
-    e.preventDefault()
+    e.preventDefault();
 
-    const form = e.currentTarget
 
-    const formData = new FormData(form)
+    console.log("🚀 Contact Form Submitted");
 
-    const data = {
 
-      user_name: formData.get('user_name'),
+    console.log(
+      "📦 Contact Form Data:",
+      formData
+    );
 
-      user_email: formData.get('user_email'),
 
-      user_phone: formData.get('user_phone'),
 
-      company_name: formData.get('company_name'),
+    if (
+      !formData.user_name ||
+      !formData.user_phone
+    ) {
 
-      message: formData.get('message'),
+      console.log(
+        "❌ Validation Failed",
+        {
+          name: formData.user_name,
+          phone: formData.user_phone
+        }
+      );
+
+
+      alert(
+        "Please fill name and phone number"
+      );
+
+      return;
 
     }
 
+
+
     try {
 
-      setLoading(true)
 
-      const response = await fetch('/api/contact', {
+      setLoading(true);
 
-        method: 'POST',
 
-        headers: {
+      console.log(
+        "📧 Sending EmailJS..."
+      );
 
-          'Content-Type': 'application/json',
 
-        },
 
-        body: JSON.stringify(data),
+      const emailResponse =
+        await sendInquiryEmail(formData);
 
-      })
 
-      const result = await response.json()
 
-      if (!result.success) {
+      console.log(
+        "✅ EmailJS Response:",
+        emailResponse
+      );
 
-        throw new Error('Failed')
 
-      }
 
-      setShowPopup(true)
+      console.log(
+        "📱 Sending WhatsApp..."
+      );
 
-      setMessage('')
 
-      form.reset()
 
-      const whatsappMessage = `Hello Rinu Transco,
+      sendWhatsAppInquiry(formData);
 
-I would like to make an inquiry.
 
-Name: ${data.user_name}
 
-Email: ${data.user_email}
+      console.log(
+        "✅ WhatsApp function executed"
+      );
 
-Phone: ${data.user_phone}
 
-Company: ${data.company_name}
 
-Message:
+      setSuccess(
+        "Thank you! We will contact you soon."
+      );
 
-${data.message}`
 
-      setTimeout(() => {
 
-        window.open(
+      console.log(
+        "🧹 Resetting form..."
+      );
 
-          `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`,
 
-          '_blank'
 
-        )
+      setFormData({
 
-        setShowPopup(false)
+        user_name: "",
+        user_email: "",
+        user_phone: "",
+        user_company: "",
+        message: ""
 
-      }, 2000)
+      });
+
 
     }
 
     catch (error) {
 
-      console.error(error)
 
-      setMessage('Unable to send inquiry. Please try again.')
+      console.error(
+        "❌ Contact Form Error:",
+        error
+      );
+
+
+      setSuccess(
+        "Something went wrong. Please try again."
+      );
+
 
     }
+
 
     finally {
 
-      setLoading(false)
 
-      setTimeout(() => {
+      console.log(
+        "🏁 Contact Form Process Finished"
+      );
 
-        setMessage('')
 
-      }, 4000)
+      setLoading(false);
+
 
     }
 
-  }
+  };
 
   return (
 
@@ -266,6 +324,8 @@ ${data.message}`
                       type="text"
                       name="user_name"
                       placeholder="Your Name"
+                      value={formData.user_name}
+                      onChange={handleChange}
                       className={styles.formControl}
                       required
                     />
@@ -278,6 +338,8 @@ ${data.message}`
                       type="email"
                       name="user_email"
                       placeholder="Email Address"
+                      value={formData.user_email}
+                      onChange={handleChange}
                       className={styles.formControl}
                       required
                     />
@@ -290,6 +352,9 @@ ${data.message}`
                       type="text"
                       name="user_phone"
                       placeholder="Phone Number"
+                      value={formData.user_phone}
+                      onChange={handleChange}
+                      required
                       className={styles.formControl}
                     />
 
@@ -299,8 +364,10 @@ ${data.message}`
 
                     <input
                       type="text"
-                      name="company_name"
+                      name="user_company"
                       placeholder="Company Name"
+                      value={formData.user_company}
+                      onChange={handleChange}
                       className={styles.formControl}
                     />
 
@@ -312,6 +379,8 @@ ${data.message}`
                       rows={6}
                       name="message"
                       placeholder="Write Your Inquiry"
+                      value={formData.message}
+                      onChange={handleChange}
                       className={styles.formControl}
                       required
                     ></textarea>
@@ -331,10 +400,10 @@ ${data.message}`
 
                     </button>
 
-                    {message && (
+                    {success && (
 
                       <p className={styles.responseMessage}>
-                        {message}
+                        {success}
                       </p>
 
                     )}
@@ -345,7 +414,7 @@ ${data.message}`
 
               </form>
 
-              {showPopup && (
+              {/* {showPopup && (
 
                 <div className={styles.successOverlay}>
 
@@ -382,7 +451,7 @@ ${data.message}`
 
                 </div>
 
-              )}
+              )} */}
 
             </motion.div>
 

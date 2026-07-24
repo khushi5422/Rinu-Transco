@@ -74,97 +74,97 @@ export default function InquiryPanel({
 
   // SUBMIT FORM
 
-  const handleSubmit = async (
-    e: React.FormEvent
-  ) => {
+//   const handleSubmit = async (
+//     e: React.FormEvent
+//   ) => {
 
-    e.preventDefault()
+//     e.preventDefault()
 
-    setLoading(true)
+//     setLoading(true)
 
-    try {
+//     try {
 
-      // SEND EMAIL
+//       // SEND EMAIL
 
-      await fetch('/api/inquiry', {
+//       await fetch('/api/inquiry', {
 
-        method: 'POST',
+//         method: 'POST',
 
-        headers: {
-          'Content-Type':
-            'application/json',
-        },
+//         headers: {
+//           'Content-Type':
+//             'application/json',
+//         },
 
-        body: JSON.stringify(formData),
+//         body: JSON.stringify(formData),
 
-      })
+//       })
 
-      // WHATSAPP MESSAGE
+//       // WHATSAPP MESSAGE
 
-      const whatsappMessage = `
+//       const whatsappMessage = `
 
-Hello Rinu Transco,
+// Hello Rinu Transco,
 
-Name: ${formData.name}
+// Name: ${formData.name}
 
-Company: ${formData.company}
+// Company: ${formData.company}
 
-Phone: ${formData.phone}
+// Phone: ${formData.phone}
 
-Email: ${formData.email}
+// Email: ${formData.email}
 
-Product Interested In:
-${formData.product}
+// Product Interested In:
+// ${formData.product}
 
-Requirement:
-${formData.message}
+// Requirement:
+// ${formData.message}
 
-      `
+//       `
 
-      // OPEN WHATSAPP
+//       // OPEN WHATSAPP
 
-      window.open(
+//       window.open(
 
-        `https://wa.me/919737987812?text=${encodeURIComponent(whatsappMessage)}`,
+//         `https://wa.me/919737987812?text=${encodeURIComponent(whatsappMessage)}`,
 
-        '_blank'
+//         '_blank'
 
-      )
+//       )
 
-      // RESET FORM
+//       // RESET FORM
 
-      setFormData({
+//       setFormData({
 
-        name: '',
-        company: '',
-        phone: '',
-        email: '',
-        product: '',
-        message: '',
+//         name: '',
+//         company: '',
+//         phone: '',
+//         email: '',
+//         product: '',
+//         message: '',
 
-      })
+//       })
 
-      // CLOSE PANEL
+//       // CLOSE PANEL
 
-      onClose()
+//       onClose()
 
-      alert(
-        'Inquiry submitted successfully!'
-      )
+//       alert(
+//         'Inquiry submitted successfully!'
+//       )
 
-    } catch (error) {
+//     } catch (error) {
 
-      alert(
-        'Something went wrong.'
-      )
+//       alert(
+//         'Something went wrong.'
+//       )
 
-    } finally {
+//     } finally {
 
-      setLoading(false)
+//       setLoading(false)
 
-    }
+//     }
 
-  }
+//   }
 
   return (
 
@@ -225,7 +225,7 @@ ${formData.message}
 
             <form
               className={styles.form}
-              onSubmit={handleSubmit}
+              // onSubmit={handleSubmit}
             >
 
               {/* NAME */}

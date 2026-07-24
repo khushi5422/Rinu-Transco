@@ -1,7 +1,7 @@
 /* NAVBAR */
 
 .customNavbar{
-  padding:22px 0;
+  padding:0px 0;
 
   transition:
   background 0.4s ease,
@@ -9,7 +9,7 @@
   box-shadow 0.4s ease,
   backdrop-filter 0.4s ease;
 
-  background:transparent;
+  background:white;
 
   z-index:999;
 }
@@ -34,13 +34,8 @@
 /* LOGO */
 
 .logo{
-  /* height:62px; */
-
-  width:auto;
-
   object-fit:contain;
-
-  transition:0.3s ease;
+  transition:.3s ease;
 }
 
 .scrolled .logo{

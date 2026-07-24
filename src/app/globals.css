@@ -29,6 +29,7 @@ html{
 }
 
 
+
 body{
   font-family:Arial, Helvetica, sans-serif;
   background:#F8FAFC;
@@ -49,4 +50,7 @@ ul{
   --light:#F8FAFC;
   --text:#475569;
   --white:#ffffff;
+}
+.layout-main{
+  padding-top:80px;
 }

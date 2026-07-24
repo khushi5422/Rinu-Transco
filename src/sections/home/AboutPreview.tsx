@@ -14,7 +14,7 @@ export default function AboutPreview() {
         <div className="row align-items-center gy-5">
 
           {/* LEFT IMAGE */}
-          <div className="col-lg-6">
+          <div className="col-lg-5">
 
             <motion.div
               initial={{ opacity: 0, x: -60 }}
@@ -35,12 +35,17 @@ export default function AboutPreview() {
                 className={styles.aboutImage}
               />
 
+              <div className={styles.floatingCard}>
+                <h3>15+</h3>
+                <p>Years Experience</p>
+              </div>
+
             </motion.div>
 
           </div>
 
           {/* RIGHT CONTENT */}
-          <div className="col-lg-6">
+          <div className="col-lg-7">
 
             <motion.div
               initial={{ opacity: 0, x: 60 }}
